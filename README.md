@@ -64,8 +64,10 @@ The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) p
 | `map` | [Value transformation](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/map.md) | [map.ts](src/operators/transformation/map.ts) |
 | `filter` | [Value selection](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/filter.md) | [filter.ts](src/operators/selection/filter.ts) |
 | `tap` | [Side-effect execution](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/tap.md) | [tap.ts](src/operators/effects/tap.ts) |
+| `mapTo` | [Constant value transformation](https://github.com/hansschenker/rxjs-explained/blob/13aca93aa999f6246ff5a7fca1f7930f01cd1199/operators/mapTo.md) | [mapTo.ts](src/operators/transformation/mapTo.ts) |
 
 - [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
+- [CC-02 operator implementation batch 2 (in progress)](docs/CC-02-operator-batch-02.md)
 - [Typed composition example](examples/cc-02/typed-workflow.ts)
 - [Behavioral verification](tests/operators/operators.test.mjs)
 - [Type Flow verification](tests/operators/type-flow.ts)
@@ -91,4 +93,4 @@ The primary focus is writing clean RxJS application code with the public RxJS 7.
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md) for attribution. RxJS is the work of the [ReactiveX/RxJS project and its contributors](https://github.com/ReactiveX/rxjs).
 
-**Current milestone** — CC-02, Semantic Naming (operator batch 1 implemented).
+**Current milestone** — CC-02, Semantic Naming (operator batch 1 implemented; batch 2 in progress).
