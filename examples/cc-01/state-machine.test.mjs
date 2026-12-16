@@ -8,7 +8,7 @@ import {
   increment,
   initialState,
   reset
-} from '../../dist/cc-01/state-machine.js'
+} from '../../dist/examples/cc-01/state-machine.js'
 
 test('pure transitions compute next state without changing previous state', () => {
   const previous = Object.freeze({ count: 4 })

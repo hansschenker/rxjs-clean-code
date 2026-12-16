@@ -6,7 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "test": "npm run build && node --test examples/cc-01/state-machine.test.mjs"
+    "test": "npm run build && node --test"
   },
   "dependencies": {
     "rxjs": "7.8.2"

@@ -55,7 +55,22 @@ Here `A*` means `Observable<A>`. The composition is activated by subscription. C
 - [Verification tests](examples/cc-01/state-machine.test.mjs)
 - [Contributors](CONTRIBUTORS.md)
 
-### Run the reference example's tests
+## Collaboration with RxJS Explained
+
+The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) project provides the semantic specifications for the clean operator implementations. We follow Intuition → Specification → Implementation → Verification.
+
+| Operator | Explanation | Implementation |
+| --- | --- | --- |
+| `map` | [Value transformation](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/map.md) | [map.ts](src/operators/transformation/map.ts) |
+| `filter` | [Value selection](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/filter.md) | [filter.ts](src/operators/selection/filter.ts) |
+| `tap` | [Side-effect execution](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/tap.md) | [tap.ts](src/operators/effects/tap.ts) |
+
+- [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
+- [Typed composition example](examples/cc-02/typed-workflow.ts)
+- [Behavioral verification](tests/operators/operators.test.mjs)
+- [Type Flow verification](tests/operators/type-flow.ts)
+
+### Run the tests
 
 Requires Node.js 20 or newer and npm.
 
@@ -66,7 +81,7 @@ npm test
 
 ## Scope
 
-The primary focus is writing clean RxJS application code with the public RxJS 7.8.2 API. Selected library internals will be studied later to reveal foundational abstractions. Any proposed internal refactoring will require explicit compatibility and behavioral verification. This is an independent educational project, not an official RxJS distribution.
+The primary focus is writing clean RxJS application code with the public RxJS 7.8.2 API. Selected library internals are also being studied in small, independently verified operator batches to reveal foundational abstractions. The experimental operator implementations use a single connection adapter pinned to the 7.8.2 internal subscription API. Any proposed internal refactoring will require explicit compatibility and behavioral verification. This is an independent educational project, not an official RxJS distribution.
 
 ## Contributors and intellectual inspiration
 
@@ -76,4 +91,4 @@ The primary focus is writing clean RxJS application code with the public RxJS 7.
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md) for attribution. RxJS is the work of the [ReactiveX/RxJS project and its contributors](https://github.com/ReactiveX/rxjs).
 
-**Current milestone** — CC-01, Clean Code Foundations.
+**Current milestone** — CC-02, Semantic Naming (operator batch 1 implemented).

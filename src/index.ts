@@ -1,0 +1,6 @@
+export { map } from './operators/transformation/map.js'
+export type { Projection } from './operators/transformation/map.js'
+export { filter } from './operators/selection/filter.js'
+export type { Predicate, TypeGuard } from './operators/selection/filter.js'
+export { tap } from './operators/effects/tap.js'
+export type { NextEffect, TapObserver } from './operators/effects/tap.js'
