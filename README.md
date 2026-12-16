@@ -65,6 +65,7 @@ The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) p
 | `filter` | [Value selection](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/filter.md) | [filter.ts](src/operators/selection/filter.ts) |
 | `tap` | [Side-effect execution](https://github.com/hansschenker/rxjs-explained/blob/5d9d23246dfa2f58e669911ec12a5c4755aa5ca6/operators/tap.md) | [tap.ts](src/operators/effects/tap.ts) |
 | `mapTo` | [Constant value transformation](https://github.com/hansschenker/rxjs-explained/blob/13aca93aa999f6246ff5a7fca1f7930f01cd1199/operators/mapTo.md) | [mapTo.ts](src/operators/transformation/mapTo.ts) |
+| `pluck` | [Property path transformation](https://github.com/hansschenker/rxjs-explained/blob/501ad34b4367780de2fce2914b45615bd8680dc2/operators/pluck.md) | [pluck.ts](src/operators/transformation/pluck.ts) |
 
 - [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
 - [CC-02 operator implementation batch 2 (in progress)](docs/CC-02-operator-batch-02.md)

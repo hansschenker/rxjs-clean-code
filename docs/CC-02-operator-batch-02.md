@@ -5,7 +5,7 @@ Reference version: RxJS 7.8.2. This batch is in progress.
 | Operator | Explanation | Implementation | Status |
 | --- | --- | --- | --- |
 | `mapTo` | [Reviewed explanation](https://github.com/hansschenker/rxjs-explained/blob/13aca93aa999f6246ff5a7fca1f7930f01cd1199/operators/mapTo.md) | [Source](../src/operators/transformation/mapTo.ts) | Implemented and verified |
-| `pluck` | Awaiting supplied explanation | Planned | Pending |
+| `pluck` | [Reviewed explanation](https://github.com/hansschenker/rxjs-explained/blob/501ad34b4367780de2fce2914b45615bd8680dc2/operators/pluck.md) | [Source](../src/operators/transformation/pluck.ts) | Implemented and verified |
 | `pairwise` | Awaiting supplied explanation | Planned | Pending |
 
 ## mapTo
@@ -29,3 +29,17 @@ The reviewed explanation corrects the initial source analysis to use the version
 - All 37 runtime tests passed locally, including the previous 30. Strict TypeScript checking passed.
 
 The batch will be marked complete when all three reviewed explanations, implementations and tests have been committed and verified. The verification establishes agreement on the tested cases.
+
+## pluck
+
+The arrival of a value activates a property path traversal. The selected value is forwarded, including undefined for a missing path. The extracted value's reference remains unchanged.
+
+The local implementation uses a named `readPropertyPath` function and our local map implementation. It captures the path and rejects an empty path at configuration time. It does not read values until they arrive during subscription.
+
+All eight historical public overloads are retained. The internal traversal uses `unknown` and a narrowly scoped bracket-access assertion. The precise overloads retain the existing type inference up to six keys and the unknown fallback for arbitrary string paths. They do not guarantee that all runtime paths resolve.
+
+### Verification
+
+- [Behavioral tests](../tests/operators/pluck.test.mjs): ten new cases against official RxJS 7.8.2, covering missing properties, references, getter and proxy behavior, propagation of errors, laziness, cancellation and virtual time.
+- [Type Flow tests](../tests/operators/pluck.types.ts): one-to-six-level inference, unknown fallback, numeric and symbol keys, dynamically spread paths and compile-time rejection of incompatible types.
+- All 47 runtime tests passed locally, including the previous 37. Strict TypeScript checking passed.
