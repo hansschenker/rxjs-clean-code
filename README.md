@@ -68,6 +68,7 @@ The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) p
 | `pluck` | [Property path transformation](https://github.com/hansschenker/rxjs-explained/blob/501ad34b4367780de2fce2914b45615bd8680dc2/operators/pluck.md) | [pluck.ts](src/operators/transformation/pluck.ts) |
 | `pairwise` | [Adjacent pair accumulation](https://github.com/hansschenker/rxjs-explained/blob/9814b96b7f09a8b70136f1d3cb73c575099d4263/operators/pairwise.md) | [pairwise.ts](src/operators/accumulation/pairwise.ts) |
 | `distinct` | [Global uniqueness filtering](https://github.com/hansschenker/rxjs-explained/blob/68ad37ed01c6653e78fda75faac79065cc202706/operators/distinct.md) | [distinct.ts](src/operators/selection/distinct.ts) |
+| `distinctUntilChanged` | [Last-emitted key change detection](https://github.com/hansschenker/rxjs-explained/blob/f9900c393a2bea09c946945d69ba5a1b083500cf/operators/distinctUntilChanged.md) | [distinctUntilChanged.ts](src/operators/selection/distinctUntilChanged.ts) |
 
 - [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
 - [CC-02 operator implementation batch 2](docs/CC-02-operator-batch-02.md)
