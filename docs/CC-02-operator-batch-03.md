@@ -1,12 +1,12 @@
 # B-03 — Uniqueness and Change Detection
 
-Reference version: RxJS 7.8.2. This batch is in progress.
+Reference version: RxJS 7.8.2. This batch is complete.
 
 | Operator | Explanation | Implementation | Status |
 | --- | --- | --- | --- |
 | `distinct` | [Reviewed explanation](https://github.com/hansschenker/rxjs-explained/blob/68ad37ed01c6653e78fda75faac79065cc202706/operators/distinct.md) | [Source](../src/operators/selection/distinct.ts) | Implemented and verified |
 | `distinctUntilChanged` | [Reviewed explanation](https://github.com/hansschenker/rxjs-explained/blob/f9900c393a2bea09c946945d69ba5a1b083500cf/operators/distinctUntilChanged.md) | [Source](../src/operators/selection/distinctUntilChanged.ts) | Implemented and verified |
-| `distinctUntilKeyChanged` | Awaiting supplied explanation | Planned | Pending |
+| `distinctUntilKeyChanged` | [Reviewed explanation](https://github.com/hansschenker/rxjs-explained/blob/1a8737de2f880fa04bf783ac37ed9089b14d6b98/operators/distinctUntilKeyChanged.md) | [Source](../src/operators/selection/distinctUntilKeyChanged.ts) | Implemented and verified |
 
 ## distinct
 
@@ -57,4 +57,42 @@ The supplied explanation was corrected: Foo, Bar, Foo emits all three values bec
 - [Type Flow tests](../tests/operators/distinctUntilChanged.types.ts): preserved source type, explicit key contracts, composition with map, original contextual inference and strict overload limitations, and rejected incompatible types.
 - All 87 runtime tests passed locally, including the previous 71. Strict TypeScript checking passed.
 
-Agreement is established for the tested cases. The batch will be marked complete after distinctUntilKeyChanged is implemented and verified.
+
+## distinctUntilKeyChanged
+
+The public operator specializes our own distinctUntilChanged using a typed property comparison policy. It reuses the state machine and connection mechanism without creating either anew.
+
+```typescript
+return distinctUntilChanged<A>((previousValue, currentValue) => {
+  const previousProperty: A[K] = previousValue[propertyKey]
+  const currentProperty: A[K] = currentValue[propertyKey]
+
+  return compareProperties
+    ? compareProperties(previousProperty, currentProperty)
+    : previousProperty === currentProperty
+})
+```
+
+The inherited state retains the last emitted complete source value, not a projected key. Both properties are read in order at comparison time. The first source value is emitted with no property read. This preserves observable getter effects, missing-property behavior and mutation semantics. Using the selector overload instead would cache a property key on arrival and would change these behaviors.
+
+The implementation preserves both 7.8.2 public overloads and uses the existing KeyComparator type with TypeScript indexed access `A[K]`. Default property comparison uses strict equality and maintains the original truthiness rule for optional comparators. No additional scheduler, sharing or cancellation policy is introduced.
+
+### Verification
+
+- [Behavioral tests](../tests/operators/distinctUntilKeyChanged.test.mjs): 16 new cases against official RxJS 7.8.2 and expected behavior, covering property and reference identity, getter order, live property mutation versus projection, key types, nullish inputs, comparison policy, terminal notifications, callback exceptions, reentry and cancellation.
+- [Type Flow tests](../tests/operators/distinctUntilKeyChanged.types.ts): source type preservation, indexed-access comparator types, optional, numeric and symbol keys, composition with map, rejected incompatible contracts.
+- All 103 runtime tests passed locally, including the previous 87. Strict TypeScript checking passed.
+
+## Batch outcome
+
+All three operators now have reviewed explanations, clean strongly typed implementations and reference-comparison tests.
+
+| Operator | State retained | Policy |
+| --- | --- | --- |
+| distinct | All seen keys in the current uniqueness interval | Set membership, optional reset signal |
+| distinctUntilChanged | Last emitted selected key | Configured suppression comparator |
+| distinctUntilKeyChanged | Last emitted complete value | Live property comparison, delegated to distinctUntilChanged |
+
+Agreement is established for the tested cases rather than proved universally. The local implementations still use the shared version-pinned connection adapter (directly or through composition).
+
+Next proposed batch (B-04): lifetime control with take, takeWhile and takeUntil. All three source files exist in the RxJS 7.8.2 operator directory and are not yet implemented in this repository. They express count-based, predicate-based and external-signal-based termination policies.
