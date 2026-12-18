@@ -71,6 +71,7 @@ The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) p
 | `distinctUntilChanged` | [Last-emitted key change detection](https://github.com/hansschenker/rxjs-explained/blob/f9900c393a2bea09c946945d69ba5a1b083500cf/operators/distinctUntilChanged.md) | [distinctUntilChanged.ts](src/operators/selection/distinctUntilChanged.ts) |
 | `distinctUntilKeyChanged` | [Property-based change detection](https://github.com/hansschenker/rxjs-explained/blob/1a8737de2f880fa04bf783ac37ed9089b14d6b98/operators/distinctUntilKeyChanged.md) | [distinctUntilKeyChanged.ts](src/operators/selection/distinctUntilKeyChanged.ts) |
 | `take` | [Count-controlled lifetime](https://github.com/hansschenker/rxjs-explained/blob/c21041b330ea6a3e84e67b009d8f1e2ffe999ca8/operators/take.md) | [take.ts](src/operators/lifetime/take.ts) |
+| `takeWhile` | [Predicate-controlled lifetime](https://github.com/hansschenker/rxjs-explained/blob/24c5f8412343afd890dfe9c59a876ff4e27668a9/operators/takeWhile.md) | [takeWhile.ts](src/operators/lifetime/takeWhile.ts) |
 
 - [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
 - [CC-02 operator implementation batch 2](docs/CC-02-operator-batch-02.md)

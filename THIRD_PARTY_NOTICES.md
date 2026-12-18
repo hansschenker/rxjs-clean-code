@@ -1,6 +1,6 @@
 # Third-party notices
 
-The educational implementations of map, filter, tap, mapTo, pluck, pairwise, distinct, distinctUntilChanged, distinctUntilKeyChanged and take, and the linked-subscriber adapter are based on the behavior and source of the [ReactiveX/RxJS 7.8.2 release](https://github.com/ReactiveX/rxjs/tree/7.8.2), licensed under the Apache License, Version 2.0.
+The educational implementations of map, filter, tap, mapTo, pluck, pairwise, distinct, distinctUntilChanged, distinctUntilKeyChanged, take and takeWhile, and the linked-subscriber adapter are based on the behavior and source of the [ReactiveX/RxJS 7.8.2 release](https://github.com/ReactiveX/rxjs/tree/7.8.2), licensed under the Apache License, Version 2.0.
 
 The local implementations are modified versions organized by reactive responsibility, with named notification handlers, explicit type contracts and equivalent behavior tested against that release. The project depends on the original RxJS package and uses its subscription machinery. RxJS and its original source are attributable to the RxJS project and contributors.
 

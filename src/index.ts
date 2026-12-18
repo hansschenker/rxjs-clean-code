@@ -12,3 +12,4 @@ export { distinctUntilChanged } from './operators/selection/distinctUntilChanged
 export type { KeyComparator, KeySelector } from './operators/selection/distinctUntilChanged.js'
 export { distinctUntilKeyChanged } from './operators/selection/distinctUntilKeyChanged.js'
 export { take } from './operators/lifetime/take.js'
+export { takeWhile } from './operators/lifetime/takeWhile.js'
