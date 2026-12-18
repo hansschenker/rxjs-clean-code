@@ -70,10 +70,12 @@ The companion [rxjs-explained](https://github.com/hansschenker/rxjs-explained) p
 | `distinct` | [Global uniqueness filtering](https://github.com/hansschenker/rxjs-explained/blob/68ad37ed01c6653e78fda75faac79065cc202706/operators/distinct.md) | [distinct.ts](src/operators/selection/distinct.ts) |
 | `distinctUntilChanged` | [Last-emitted key change detection](https://github.com/hansschenker/rxjs-explained/blob/f9900c393a2bea09c946945d69ba5a1b083500cf/operators/distinctUntilChanged.md) | [distinctUntilChanged.ts](src/operators/selection/distinctUntilChanged.ts) |
 | `distinctUntilKeyChanged` | [Property-based change detection](https://github.com/hansschenker/rxjs-explained/blob/1a8737de2f880fa04bf783ac37ed9089b14d6b98/operators/distinctUntilKeyChanged.md) | [distinctUntilKeyChanged.ts](src/operators/selection/distinctUntilKeyChanged.ts) |
+| `take` | [Count-controlled lifetime](https://github.com/hansschenker/rxjs-explained/blob/c21041b330ea6a3e84e67b009d8f1e2ffe999ca8/operators/take.md) | [take.ts](src/operators/lifetime/take.ts) |
 
 - [CC-02 operator implementation batch 1](docs/CC-02-operator-batch-01.md)
 - [CC-02 operator implementation batch 2](docs/CC-02-operator-batch-02.md)
 - [CC-02 operator implementation batch 3](docs/CC-02-operator-batch-03.md)
+- [CC-02 operator implementation batch 4 (in progress)](docs/CC-02-operator-batch-04.md)
 - [Typed composition example](examples/cc-02/typed-workflow.ts)
 - [Behavioral verification](tests/operators/operators.test.mjs)
 - [Type Flow verification](tests/operators/type-flow.ts)
@@ -99,4 +101,4 @@ The primary focus is writing clean RxJS application code with the public RxJS 7.
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md) for attribution. RxJS is the work of the [ReactiveX/RxJS project and its contributors](https://github.com/ReactiveX/rxjs).
 
-**Current milestone** — CC-02, Semantic Naming (operator batches 1, 2 and 3 implemented and verified).
+**Current milestone** — CC-02, Semantic Naming (operator batches 1, 2 and 3 implemented and verified; batch 4 in progress).
